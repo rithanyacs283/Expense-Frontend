@@ -15,7 +15,7 @@ const Container = () => {
 
   const addExpense = async (title, amount) => {
     try {
-      await fetch("http://localhost:4000/addExpense", {
+      await fetch("https://expense-backend-1zqd.onrender.com/addExpense", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title, amount }),
@@ -30,7 +30,7 @@ const Container = () => {
 
   const getExpenses = async () => {
     try {
-      const response = await fetch("http://localhost:4000/getExpenses");
+      const response = await fetch("https://expense-backend-1zqd.onrender.com/getExpenses");
       const data = await response.json();
       setTransactions(data);
     } catch (err) {
@@ -40,7 +40,7 @@ const Container = () => {
 
   const deleteExpense = async (id) => {
     try {
-      await fetch("http://localhost:4000/deleteExpense", {
+      await fetch("https://expense-backend-1zqd.onrender.com/deleteExpense", {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id }),
